@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: node-green
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: node
+      version: green
+  template:
+    metadata:
+      labels:
+        app: node
+        version: green
+    spec:
+      containers:
+      - name: node
+        image: node-app:green
+        ports:
+        - containerPort: 3000
+        resources:
+          requests:
+            memory: "128Mi"
+            cpu: "100m"
+          limits:
+            memory: "256Mi"
+            cpu: "200m"
